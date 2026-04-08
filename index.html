@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udemy Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-full: 9999px;
+      --color-bg: #ffffff;
+      --color-surface: #f7f7f9;
+      --color-surface-2: #f1f2f6;
+      --color-border: rgba(44, 31, 66, 0.12);
+      --color-text: #1c1d1f;
+      --color-text-muted: #595c73;
+      --color-text-inverse: #ffffff;
+      --color-primary: #a435f0;
+      --color-primary-hover: #8710d8;
+      --color-dark: #1c1d1f;
+      --color-accent: #6d28d2;
+      --shadow-sm: 0 2px 8px rgba(28, 29, 31, 0.08);
+      --shadow-md: 0 12px 30px rgba(28, 29, 31, 0.12);
+      --content-wide: 1200px;
+      --font-body: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; border: none; }
+    .container {
+      width: min(100% - 2rem, var(--content-wide));
+      margin-inline: auto;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--color-primary);
+      color: white;
+      padding: var(--space-3) var(--space-4);
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .topbar {
+      border-bottom: 1px solid var(--color-border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: var(--space-4);
+      align-items: center;
+      min-height: 76px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 1.3rem;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: white;
+      font-weight: 700;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--color-dark);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      background: #fff;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: none;
+      outline: none;
+    }
+    .search-bar button {
+      padding: 0.9rem 1.1rem;
+      background: transparent;
+    }
+    .nav-links,
+    .user-actions,
+    .menu-bar ul,
+    .topic-tags,
+    .footer-links {
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links a,
+    .user-actions a,
+    .menu-bar a {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    .btn {
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      min-height: 44px;
+    }
+    .btn-outline {
+      border: 1px solid var(--color-dark);
+      background: #fff;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+
+    .menu-bar {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .menu-bar .container {
+      padding-block: var(--space-3);
+    }
+
+    .hero {
+      padding: clamp(2rem, 5vw, 4rem) 0;
+      background: linear-gradient(180deg, #f8f2ff, #ffffff);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .hero-card {
+      background: #fff;
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: var(--space-4);
+    }
+    .hero p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-6);
+      max-width: 55ch;
+    }
+    .hero-visual {
+      background: linear-gradient(135deg, #2d0b45, #a435f0);
+      color: white;
+      border-radius: 24px;
+      padding: var(--space-8);
+      min-height: 340px;
+      display: grid;
+      align-content: center;
+      gap: var(--space-4);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      text-align: center;
+    }
+
+    section {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .section-head h2 {
+      font-size: var(--text-xl);
+      line-height: 1.15;
+      margin-bottom: var(--space-2);
+    }
+    .section-head p {
+      color: var(--color-text-muted);
+      max-width: 60ch;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    .course-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .course-card img {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      object-fit: cover;
+    }
+    .course-body {
+      padding: var(--space-4);
+      display: grid;
+      gap: var(--space-2);
+    }
+    .course-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .instructor,
+    .meta {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+    }
+    .rating strong { color: #8b4309; }
+    .price-row {
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+      font-weight: 700;
+    }
+    .old-price {
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: #eceb98;
+      font-size: var(--text-xs);
+      font-weight: 700;
+    }
+
+    .topics-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-4);
+    }
+    .topic-input-row {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .topic-input-row input {
+      flex: 1 1 260px;
+      min-height: 48px;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      outline: none;
+      background: white;
+    }
+    .topic-tags button {
+      border: 1px solid var(--color-border);
+      background: white;
+      border-radius: var(--radius-full);
+      padding: 0.7rem 1rem;
+      min-height: 44px;
+    }
+
+    .popular-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .popular-table th,
+    .popular-table td {
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-border);
+      background: white;
+    }
+    .popular-table th {
+      background: var(--color-surface);
+      font-size: var(--text-sm);
+    }
+
+    footer {
+      background: var(--color-dark);
+      color: white;
+      padding: var(--space-10) 0 var(--space-6);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+    .footer-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+    .footer-links a,
+    .footer-copy {
+      color: rgba(255,255,255,0.8);
+      font-size: var(--text-sm);
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.75);
+      margin-top: var(--space-3);
+      max-width: 38ch;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        padding-block: var(--space-4);
+      }
+      .hero-grid,
+      .footer-grid,
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links,
+      .user-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid,
+      .course-grid,
+      .footer-grid,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .section-head,
+      .footer-bottom,
+      .topic-input-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .popular-table {
+        display: block;
+        overflow-x: auto;
+      }
+      .menu-bar ul {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: var(--space-2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="logo" aria-label="Udemy clone home">
+        <span class="logo-mark">U</span>
+        <span>Udemy</span>
+      </a>
+
+      <form class="search-bar" role="search">
+        <button aria-label="Search courses">🔍</button>
+        <input type="search" placeholder="Search for anything" aria-label="Search for anything" />
+      </form>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#recommended">Categories</a></li>
+          <li><a href="#topics">Teach on Udemy</a></li>
+          <li><a href="#popular">My learning</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-actions">
+        <a class="btn btn-outline" href="#">Log in</a>
+        <a class="btn btn-primary" href="#">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu-bar" aria-label="Course menu">
+    <div class="container">
+      <ul>
+        <li><a href="#">Development</a></li>
+        <li><a href="#">Business</a></li>
+        <li><a href="#">Finance & Accounting</a></li>
+        <li><a href="#">IT & Software</a></li>
+        <li><a href="#">Office Productivity</a></li>
+        <li><a href="#">Design</a></li>
+        <li><a href="#">Marketing</a></li>
+        <li><a href="#">Lifestyle</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <h1>Learn job-ready skills from top instructors</h1>
+          <p>Build a clean Udemy homepage clone with a modern responsive layout, structured sections, and reusable front-end components.</p>
+          <div class="user-actions">
+            <a href="#recommended" class="btn btn-primary">Explore courses</a>
+            <a href="#topics" class="btn btn-outline">Browse topics</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Learning highlights">
+          <h2>Weekly learning dashboard</h2>
+          <p>Practice HTML, CSS Flexbox, Grid, responsive cards, navigation design, and footer structure in one project.</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>155K+</strong>
+              <p>Learners</p>
+            </div>
+            <div class="hero-stat">
+              <strong>4.7</strong>
+              <p>Average rating</p>
+            </div>
+            <div class="hero-stat">
+              <strong>12</strong>
+              <p>Core skills</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recommended">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Recommended courses</h2>
+            <p>Use these cards to clone Udemy-style course listings with images, instructor names, ratings, prices, and badges.</p>
+          </div>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <img src="https://picsum.photos/seed/react-course/600/400" alt="React web development course thumbnail" width="600" height="400" loading="lazy">
+            <div class="course-body">
+              <h3 class="course-title">The Complete React Developer Bootcamp</h3>
+              <p class="instructor">Colt Steele</p>
+              <div class="rating"><strong>4.7</strong> ★★★★☆ <span class="meta">(182,340)</span></div>
+              <p class="meta">58 total hours · Updated 2026</p>
+              <div class="price-row"><span>₹549</span> <span class="old-price">₹3,099</span></div>
+              <span class="badge">Bestseller</span>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="https://picsum.photos/seed/js-course/600/400" alt="JavaScript course thumbnail" width="600" height="400" loading="lazy">
+            <div class="course-body">
+              <h3 class="course-title">JavaScript Mastery: From Basics to Advanced</h3>
+              <p class="instructor">Angela Yu</p>
+              <div class="rating"><strong>4.8</strong> ★★★★☆ <span class="meta">(98,240)</span></div>
+              <p class="meta">42 total hours · Updated 2026</p>
+              <div class="price-row"><span>₹499</span> <span class="old-price">₹2,999</span></div>
+              <span class="badge">Premium</span>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="https://picsum.photos/seed/uiux-course/600/400" alt="UI UX design course thumbnail" width="600" height="400" loading="lazy">
+            <div class="course-body">
+              <h3 class="course-title">UI/UX Design Fundamentals with Figma</h3>
+              <p class="instructor">Jemima Abu</p>
+              <div class="rating"><strong>4.6</strong> ★★★★☆ <span class="meta">(54,890)</span></div>
+              <p class="meta">31 total hours · Updated 2026</p>
+              <div class="price-row"><span>₹449</span> <span class="old-price">₹2,499</span></div>
+              <span class="badge">Hot & New</span>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="https://picsum.photos/seed/python-course/600/400" alt="Python programming course thumbnail" width="600" height="400" loading="lazy">
+            <div class="course-body">
+              <h3 class="course-title">Python for Beginners and Real Projects</h3>
+              <p class="instructor">Jose Portilla</p>
+              <div class="rating"><strong>4.7</strong> ★★★★☆ <span class="meta">(143,200)</span></div>
+              <p class="meta">49 total hours · Updated 2026</p>
+              <div class="price-row"><span>₹599</span> <span class="old-price">₹3,299</span></div>
+              <span class="badge">Top rated</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Recommended topics</h2>
+            <p>Add an input box and clickable topic chips to match the project requirement for suggestions and interaction styling.</p>
+          </div>
+        </div>
+
+        <div class="topics-box">
+          <label for="topic-search"><strong>Find your next learning topic</strong></label>
+          <div class="topic-input-row">
+            <input id="topic-search" type="text" placeholder="Type a topic like React, UI/UX, Python, or Marketing">
+            <button class="btn btn-primary" type="button">Suggest</button>
+          </div>
+          <div class="topic-tags" aria-label="Suggested topics">
+            <button type="button">Web Development</button>
+            <button type="button">React JS</button>
+            <button type="button">CSS Grid</button>
+            <button type="button">JavaScript</button>
+            <button type="button">Python</button>
+            <button type="button">Data Science</button>
+            <button type="button">Graphic Design</button>
+            <button type="button">Digital Marketing</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="popular">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Popular courses</h2>
+            <p>This section uses ratings and reviews so you can demonstrate sorted, structured course information in a clean table layout.</p>
+          </div>
+        </div>
+
+        <table class="popular-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Category</th>
+              <th>Rating</th>
+              <th>Reviews</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Complete Web Development Bootcamp</td>
+              <td>Development</td>
+              <td>4.8</td>
+              <td>245,871</td>
+              <td>₹599</td>
+            </tr>
+            <tr>
+              <td>AWS Certified Cloud Practitioner</td>
+              <td>IT & Software</td>
+              <td>4.7</td>
+              <td>187,430</td>
+              <td>₹699</td>
+            </tr>
+            <tr>
+              <td>Excel Essentials for Business Analytics</td>
+              <td>Office Productivity</td>
+              <td>4.6</td>
+              <td>133,210</td>
+              <td>₹449</td>
+            </tr>
+            <tr>
+              <td>SEO & Content Strategy Masterclass</td>
+              <td>Marketing</td>
+              <td>4.5</td>
+              <td>96,540</td>
+              <td>₹399</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" style="color: white;">
+            <span class="logo-mark">U</span>
+            <span>Udemy</span>
+          </a>
+          <p>Top companies choose Udemy Business to build in-demand career skills. This clone is a student practice project built with HTML and CSS.</p>
+        </div>
+
+        <div>
+          <h3>Udemy</h3>
+          <ul class="footer-links">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Discover</h3>
+          <ul class="footer-links">
+            <li><a href="#">Get the app</a></li>
+            <li><a href="#">Teach on Udemy</a></li>
+            <li><a href="#">Plans and pricing</a></li>
+            <li><a href="#">Affiliate</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Support</h3>
+          <ul class="footer-links">
+            <li><a href="#">Help and Support</a></li>
+            <li><a href="#">Accessibility</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Udemy Clone. Built for learning and front-end practice.</p>
+        <p class="footer-copy">Static responsive project using semantic HTML and CSS Flexbox/Grid.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
